@@ -1,0 +1,57 @@
+name: sysrst
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bh
+identity:
+  slug: sysrst-xirang-bsv
+  display_name: System Reset and Key-Combo Controller
+  summary: OpenTitan sysrst_ctrl-inspired glitch-filtering key-combo debounce and wakeup controller in Bluespec Haskell.
+  category: system
+  subcategories:
+  - reset
+  - debounce
+  ip_family: sysrst
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  combos:
+    type: int
+    default: 4
+    range: [2, 8]
+features:
+  autoBlock:
+    type: bool
+    default: true
+    desc: Enable auto-block assertion flag when combo triggers reset
+test:
+  unused:
+  - cmd_wr
+  - cmd_wr_val
+  extra:
+  - combos: 2
+    autoBlock: false
+  - combos: 8
+    autoBlock: true
+emit:
+- kind: bsv
+  package: Sysrst
+  module: mkSysrst
+  config_type: SysrstCfg
+  interface: SysrstIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
