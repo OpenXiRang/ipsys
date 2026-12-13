@@ -1,0 +1,13 @@
+xirang-workspace: 1
+members:
+  - packages/rcu
+  - packages/pmu
+  - packages/syscon
+  - packages/acpi
+  - packages/ipmi
+  - packages/gpio
+  - packages/pinmux
+  - packages/ainfo
+  - packages/mbox
+  - packages/virtio
+  - packages/simdev
