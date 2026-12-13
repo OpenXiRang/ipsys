@@ -1,0 +1,61 @@
+name: mbox
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: mbox-tapeout-bsv
+  display_name: Inter-core mailbox
+  summary: Doorbell interrupts, hardware spinlocks, optional message FIFO and Hsiao SECDED ECC.
+  category: peripheral
+  subcategories:
+  - mailbox
+  ip_family: mbox
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 12
+    dw: 32
+  irq:
+  - name: irqs
+    kind: level
+    width: harts
+params:
+  harts:
+    type: int
+    default: 2
+    range:
+    - 1
+    - 8
+  locks:
+    type: int
+    default: 32
+    range:
+    - 1
+    - 128
+features:
+  spinlock:
+    type: bool
+    default: true
+  fifo:
+    type: bool
+    default: false
+  ecc:
+    type: bool
+    default: false
+emit:
+- kind: bsv
+  package: Mbox
+  module: mkMbox
+  config_type: MboxCfg
+  interface: MboxIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
