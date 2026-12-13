@@ -1,0 +1,81 @@
+package Sysrst(
+  SysrstCfg(..),
+  SysrstIfc(..),
+  mkSysrst
+) where
+
+import ConfigReg
+import RegIf
+import SysrstRegs
+
+struct SysrstCfg =
+  autoBlock :: Bool
+
+interface (SysrstIfc :: # -> # -> # -> *) aw dw combos =
+  regs :: RegIf aw dw
+  irq  :: Bool {-# always_ready #-}
+
+mkSysPair :: (IsModule m c, Bits a sa) => a -> m (Reg a, Reg a)
+mkSysPair v = do
+  arr :: Array (Reg a) <- mkCReg 2 v
+  return (primSelectFn noPosition arr 0, primSelectFn noPosition arr 1)
+
+comboMatched :: Bit 32 -> Bit 32 -> Bool
+comboMatched mask pins = (mask /= 0) && ((pins & mask) == mask)
+
+mkSysrst :: (IsModule m c, Mul (TDiv dw 8) 8 dw, Add _a 8 aw, Add _w0 32 dw) =>
+            SysrstCfg -> m (SysrstIfc aw dw combos)
+mkSysrst cfg =
+  module
+    r :: SysrstRegsIfc aw dw <- liftModule mkSysrstRegs
+
+    let nCombos :: Integer = valueOf combos
+        nc16    :: Bit 16  = fromInteger nCombos
+
+    cntR    :: Reg (Bit 8) <- mkConfigReg 0
+    hitR    :: Reg Bool    <- mkConfigReg False
+    rstReqR :: Reg Bool    <- mkConfigReg False
+    blockR  :: Reg Bool    <- mkConfigReg False
+    (clrP0, clrP1) <- mkSysPair False
+
+    let rf :: RegIf aw dw =
+          interface RegIf
+            access req = do
+              let a :: Bit 8 = truncate req.addr
+              if req.write && r.ctrl[0:0] == 1 then action
+                let v :: Bit 32 = truncate req.wdata
+                if a == 0x10 && v[0:0] == 1 then clrP1 := True else noAction
+              else noAction
+              r.regs.access req
+
+    rules
+      {-# ASSERT fire when enabled #-}
+      {-# ASSERT no implicit conditions #-}
+      "drive_regs": when True ==> action
+        r.arch_id_in 0x06000083
+        r.cap_in ((0 :: Bit 15) ++ pack cfg.autoBlock ++ nc16)
+        r.version_in 0x00010000
+        r.sts_in ((0 :: Bit 16) ++ cntR ++ (0 :: Bit 5) ++ pack blockR ++ pack rstReqR ++ pack hitR)
+
+      "step_sysrst": when True ==> action
+        if clrP0 then action
+          clrP0   := False
+          cntR    := 0
+          hitR    := False
+          rstReqR := False
+          blockR  := False
+        else if r.ctrl[0:0] == 1 then
+          if comboMatched r.combo_sel r.pin_in then
+            let th :: Bit 8 = if r.dbnc_th[7:0] == 0 then 1 else r.dbnc_th[7:0]
+            in if cntR + 1 >= th then action
+                 hitR    := True
+                 rstReqR := True
+                 blockR  := cfg.autoBlock
+                 cntR    := th
+               else cntR := cntR + 1
+          else cntR := 0
+        else noAction
+
+    interface
+      regs = rf
+      irq  = hitR && (r.ctrl[1:1] == 1)
