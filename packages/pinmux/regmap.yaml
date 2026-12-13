@@ -1,0 +1,53 @@
+ip: pinmux
+contract: { aw: 12, dw: 32 }
+base: 0x1000B000
+size: 0x1000
+params: [pins, funcs]
+regs:
+  - name: sel
+    offset: 0x000
+    desc: function select per pin
+    array: { count: pins, stride: 4 }
+    fields: [ { name: val, bits: "3:0", sw: rw, hw: r, reset: 0, legal: [ { min: 0, max: funcs - 1 } ] } ]
+  - name: pad
+    offset: 0x400
+    desc: pad control per pin, mirrors what the PBMUX cell offers
+    feature: padctl
+    array: { count: pins, stride: 4 }
+    fields:
+      - { name: od, bits: "0:0", sw: rw, hw: r, reset: 0 }
+      - { name: pu, bits: "1:1", sw: rw, hw: r, reset: 0 }
+      - { name: pd, bits: "2:2", sw: rw, hw: r, reset: 0 }
+      - { name: cs, bits: "3:3", sw: rw, hw: r, reset: 0 }
+      # ds 直通单元的 DS1/DS0，而那两根低有效：00 是 16 mA、11 是 2 mA，复位即最强档
+      - { name: ds, bits: "5:4", sw: rw, hw: r, reset: 0 }
+      # IE 为低时单元送回核的恒为 0。复位全开，与原来集成时把 IE 接高一致
+      - { name: ie, bits: "6:6", sw: rw, hw: r, reset: 1 }
+  - name: lock_key
+    offset: 0x800
+    desc: write lock key (PINL=lock, PINU=unlock, PINP=permanent lock)
+    feature: lock
+    fields:
+      - { name: key, bits: "31:0", sw: w, hw: r, reset: 0 }
+  - name: lock_sts
+    offset: 0x804
+    desc: write lock status
+    feature: lock
+    fields:
+      - { name: locked, bits: "0:0", sw: r, hw: w, reset: 0 }
+      - { name: perm, bits: "1:1", sw: r, hw: w, reset: 0 }
+  - name: arch_id
+    offset: 0xFF4
+    desc: architecture identifier
+    fields:
+      - { name: val, bits: "31:0", sw: r, hw: w, reset: 0 }
+  - name: cap
+    offset: 0xFF8
+    desc: hardware capability mask
+    fields:
+      - { name: val, bits: "31:0", sw: r, hw: w, reset: 0 }
+  - name: version
+    offset: 0xFFC
+    desc: IP revision identifier
+    fields:
+      - { name: val, bits: "31:0", sw: r, hw: w, reset: 0 }
