@@ -1,16 +1,18 @@
-name: lupio
+name: simdev
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
-  slug: lupio-xirang-bsv
-  display_name: gem5 LupIO I/O suite
-  summary: Unified gem5 RISC-V LupIO-SYS, TTY, TMR, PIC, RNG, and optional RTC/IPI/BLK peripheral suite.
+  slug: simdev-openxirang-bsv
+  display_name: Unified Simulation Device Suite
+  summary: Unified gem5 RISC-V LupIO-SYS, TTY, TMR, PIC, RNG, and optional RTC/IPI/BLK
+    peripheral suite.
   category: peripheral
   subcategories:
   - lupio
-  ip_family: lupio
+  ip_family: simdev
   integration_profile:
   - apb4-slave
   maturity: simulated
@@ -52,5 +54,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1

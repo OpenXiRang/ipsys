@@ -1,12 +1,14 @@
 name: ipmi
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
   slug: ipmi-xirang-bsv
   display_name: IPMI KCS and BMC Host Interface
-  summary: IPMI KCS state machine with ABORT recovery, BT registers, and optional BMC responder for App commands.
+  summary: IPMI KCS state machine with ABORT recovery, BT registers, and optional
+    BMC responder for App commands.
   category: peripheral
   subcategories:
   - ipmi
@@ -44,5 +46,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1

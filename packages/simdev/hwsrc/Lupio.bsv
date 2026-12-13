@@ -3,7 +3,7 @@ package Lupio;
 import Vector::*;
 import ConfigReg::*;
 import RegIf::*;
-import LupioRegs::*;
+import SimdevRegs::*;
 
 typedef struct {
   Bool fullSuite;
@@ -19,7 +19,7 @@ endinterface
 module mkLupio#(LupioCfg cfg)(LupioIfc#(aw, dw))
     provisos (Mul#(TDiv#(dw, 8), 8, dw), Add#(_a, 8, aw), Add#(_w0, 32, dw), Add#(_w1, 8, dw));
 
-  LupioRegsIfc#(aw, dw) r <- mkLupioRegs(LupioRegsCfg { fullSuite: cfg.fullSuite });
+  SimdevRegsIfc#(aw, dw) r <- mkSimdevRegs(SimdevRegsCfg { fullSuite: cfg.fullSuite });
 
   Reg#(Bool)     haltR      <- mkReg(False);
   Reg#(Bool)     rebR       <- mkReg(False);

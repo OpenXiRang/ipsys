@@ -1,13 +1,15 @@
 name: ainfo
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang:
 - bsv
 identity:
   slug: ainfo-xirang-bsv
   display_name: Chip identity registers
-  summary: Read-only registers giving the JEDEC vendor, SoC ID, revision, hart count, RAM size and self-discovery IDs.
+  summary: Read-only registers giving the JEDEC vendor, SoC ID, revision, hart count,
+    RAM size and self-discovery IDs.
   category: peripheral
   subcategories:
   - identity
@@ -68,5 +70,7 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrmath: ^0.1
+dev_deps:
   amba: ^0.1

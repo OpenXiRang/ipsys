@@ -1,12 +1,13 @@
 name: gpio
 version: 0.2.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang:
 - bsv
 - bh
 identity:
-  slug: gpio-tapeout-bsv
+  slug: gpio-openxirang-bsv
   display_name: Configurable Superclass GPIO
   summary: Bus-neutral GPIO with per-pin direction, atomic set/clear/toggle, open-drain,
     debounce, edge IRQ, and optional SDM ADC/DAC.
@@ -146,7 +147,9 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrmath: ^0.1
+dev_deps:
   amba: ^0.1
 dt:
   node: gpio

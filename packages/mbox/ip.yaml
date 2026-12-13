@@ -1,12 +1,14 @@
 name: mbox
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
-  slug: mbox-tapeout-bsv
+  slug: mbox-openxirang-bsv
   display_name: Inter-core mailbox
-  summary: Doorbell interrupts, hardware spinlocks, optional message FIFO and Hsiao SECDED ECC.
+  summary: Doorbell interrupts, hardware spinlocks, optional message FIFO and Hsiao
+    SECDED ECC.
   category: peripheral
   subcategories:
   - mailbox
@@ -57,5 +59,7 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+  xrmath: ^0.1
+dev_deps:
   amba: ^0.1

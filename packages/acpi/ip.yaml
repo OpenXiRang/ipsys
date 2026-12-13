@@ -1,12 +1,14 @@
 name: acpi
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
   slug: acpi-xirang-bsv
   display_name: ACPI Power Management & SCI Controller
-  summary: ACPI PM1a/GPE0 power management unit with SCI_EN gated interrupt, 24-bit PM_TMR, SLP_EN S5 poweroff, and RESET_REG.
+  summary: ACPI PM1a/GPE0 power management unit with SCI_EN gated interrupt, 24-bit
+    PM_TMR, SLP_EN S5 poweroff, and RESET_REG.
   category: peripheral
   subcategories:
   - acpi
@@ -44,5 +46,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1

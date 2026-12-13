@@ -1,10 +1,11 @@
 name: pinmux
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
-  slug: pinmux-tapeout-bsv
+  slug: pinmux-openxirang-bsv
   display_name: Pin multiplexer
   summary: Pin multiplexing and pad control.
   category: peripheral
@@ -63,5 +64,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1

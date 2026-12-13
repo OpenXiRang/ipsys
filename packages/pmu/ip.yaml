@@ -1,12 +1,14 @@
 name: pmu
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
-  slug: pmu-tapeout-bsv
+  slug: pmu-openxirang-bsv
   display_name: Power management unit
-  summary: Multi-domain power sequencer with isolation, retention, wakeup, NMI fault aggregation and KEY write lock.
+  summary: Multi-domain power sequencer with isolation, retention, wakeup, NMI fault
+    aggregation and KEY write lock.
   category: peripheral
   subcategories:
   - pmu
@@ -66,5 +68,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1

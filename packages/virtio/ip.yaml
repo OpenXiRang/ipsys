@@ -1,12 +1,14 @@
 name: virtio
 version: 0.1.0
-spec: '0.3'
+spec: '2.0'
 kind: ip
+layer: L4
 lang: bsv
 identity:
   slug: virtio-xirang-bsv
   display_name: VirtIO MMIO v2 transport
-  summary: QEMU and gem5 virtio,mmio v2 split-virtqueue transport controller with optional RegManager DMA.
+  summary: QEMU and gem5 virtio,mmio v2 split-virtqueue transport controller with
+    optional RegManager DMA.
   category: peripheral
   subcategories:
   - virtio
@@ -71,5 +73,6 @@ emit:
 - kind: verilog-flat
   bus: apb4
 deps:
-  hwcore: ^0.1
+  xrabi: ^0.1
+dev_deps:
   amba: ^0.1
