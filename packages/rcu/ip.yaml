@@ -1,0 +1,76 @@
+name: rcu
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: rcu-tapeout-bsv
+  display_name: Reset and clock unit
+  summary: Gating, dividers, reset sequencing, clock failure detector and KEY write lock in one module.
+  category: peripheral
+  subcategories:
+  - clock
+  - reset
+  ip_family: rcu
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+    when:
+      cfd: true
+params:
+  domains:
+    type: int
+    default: 4
+    range:
+    - 1
+    - 16
+features:
+  pll:
+    type: bool
+    default: false
+  cfd:
+    type: bool
+    default: false
+  lock:
+    type: bool
+    default: false
+test:
+  unused:
+  - irq_clr
+  - irq_set
+  - key
+  extra:
+  - domains: 4
+    pll: true
+    cfd: true
+    lock: true
+emit:
+- kind: bsv
+  package: Rcu
+  module: mkRcu
+  config_type: RcuCfg
+  interface: RcuIfc
+  ctrl: regs
+  pins:
+  - name: pins
+    type: RcuPins
+    targs:
+    - domains
+  - name: cfd
+    type: RcuCfdPins
+    when:
+      cfd: true
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
