@@ -1,0 +1,72 @@
+name: ainfo
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+identity:
+  slug: ainfo-xirang-bsv
+  display_name: Chip identity registers
+  summary: Read-only registers giving the JEDEC vendor, SoC ID, revision, hart count, RAM size and self-discovery IDs.
+  category: peripheral
+  subcategories:
+  - identity
+  ip_family: ainfo
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+params:
+  bank:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 127
+  maker:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 126
+  part:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 65535
+  rev:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 15
+  harts:
+    type: int
+    default: 1
+    range:
+    - 1
+    - 8
+  ramBytes:
+    type: int
+    default: 65536
+    range:
+    - 0
+    - 4294967295
+emit:
+- kind: bsv
+  package: Ainfo
+  module: mkAinfo
+  config_type: AinfoCfg
+  interface: AinfoIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

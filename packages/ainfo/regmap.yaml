@@ -1,0 +1,37 @@
+ip: ainfo
+contract: { aw: 8, dw: 32 }
+base: 0x10012000
+size: 0x100
+regs:
+  - name: vendor
+    offset: 0x00
+    desc: JEDEC vendor in the mvendorid layout
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: soc
+    offset: 0x04
+    desc: SoC ID in the SMCCC SOC_ID layout
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: revision
+    offset: 0x08
+    desc: SoC revision
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: harts
+    offset: 0x0C
+    desc: number of harts
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: ram
+    offset: 0x10
+    desc: on-chip RAM in bytes
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields: [ { name: val, width: 32, sw: r, hw: w, volatile: true } ]
