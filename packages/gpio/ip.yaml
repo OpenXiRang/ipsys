@@ -1,0 +1,154 @@
+name: gpio
+version: 0.2.0
+spec: '0.3'
+kind: ip
+lang:
+- bsv
+- bh
+identity:
+  slug: gpio-tapeout-bsv
+  display_name: Configurable Superclass GPIO
+  summary: Bus-neutral GPIO with per-pin direction, atomic set/clear/toggle, open-drain,
+    debounce, edge IRQ, and optional SDM ADC/DAC.
+  category: peripheral
+  subcategories:
+  - gpio
+  ip_family: gpio
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+    when:
+      irq: true
+params:
+  numPins:
+    type: int
+    default: 16
+    range:
+    - 1
+    - 32
+    desc: 引脚数
+features:
+  irq:
+    type: bool
+    default: true
+    desc: 逐针上升/下降/双沿中断
+  bidir:
+    type: bool
+    default: true
+    desc: 双向方向控制（关则仅输出）
+  debounce:
+    type: bool
+    default: false
+    depends:
+    - bidir
+    desc: 三级采样去抖
+  atomic:
+    type: bool
+    default: false
+    desc: 原子置位/清零/翻转寄存器
+  openDrain:
+    type: bool
+    default: false
+    depends:
+    - bidir
+    desc: 开漏输出使能
+  adc:
+    type: bool
+    default: false
+    desc: 可选数字 Sigma-Delta ADC 抽取器
+  dac:
+    type: bool
+    default: false
+    desc: 可选数字 Sigma-Delta DAC 调制器
+  outMask:
+    type: int
+    default: 4294967295
+    range:
+    - 0
+    - 4294967295
+    desc: 允许输出的引脚位掩码
+  inMask:
+    type: int
+    default: 4294967295
+    range:
+    - 0
+    - 4294967295
+    desc: 允许输入的引脚位掩码
+  adcMask:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 4294967295
+    desc: 启用 SDM ADC 的引脚位掩码
+  dacMask:
+    type: int
+    default: 0
+    range:
+    - 0
+    - 4294967295
+    desc: 启用 SDM DAC 的引脚位掩码
+  padCtl:
+    type: bool
+    default: false
+    desc: 焊盘上下拉与施密特控制
+test:
+  noarea:
+  - atomic
+  - openDrain
+  - adc
+  - dac
+  - outMask
+  - inMask
+  - adcMask
+  - dacMask
+  - padCtl
+  extra:
+  - numPins: 9
+    irq: true
+    bidir: true
+    debounce: false
+    atomic: true
+    openDrain: true
+    adc: true
+    dac: true
+    outMask: 243
+    inMask: 508
+    adcMask: 448
+    dacMask: 192
+emit:
+- kind: bsv
+  package: GpioGen
+  module: mkGpio
+  config_type: GpioCfg
+  interface: GpioIfc
+  ctrl: regs
+  pins:
+  - name: pins
+    type: GpioPins
+    targs:
+    - numPins
+  - name: padCtl
+    type: PadCtl
+    targs:
+    - numPins
+    when:
+      padCtl: true
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
+dt:
+  node: gpio
+  compatible:
+  - tape-out,gpio
